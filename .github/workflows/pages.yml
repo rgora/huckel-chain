@@ -1,0 +1,21 @@
+name: Publish notebook
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: github-pages
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install jupyterlite-core==0.8.7 jupyterlite-pyodide-kernel==0.8.7 'jupyterlab~=4.6.6' 'notebook~=7.6.5' 'ipywidgets>=8.1.3,<9'
+      - run: jupyter lite build --contents content --output-dir _output
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _output
+      - uses: actions/deploy-pages@v4
