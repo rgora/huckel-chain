@@ -1,0 +1,23 @@
+\def\pgfsysdriver{pgfsys-dvisvgm.def}
+\documentclass[tikz,border=5pt]{standalone}
+\begin{document}
+\begin{tikzpicture}[x=0.76cm,y=0.85cm,font=\sffamily,thick]
+\foreach \n/\shift/\title in {4/0/1{,}3-Butadiene,6/-3.3/1{,}3{,}5-Hexatriene}{
+\begin{scope}[yshift=\shift cm]
+\node[anchor=west] at (0,1.35) {\title};
+\foreach \j in {1,...,\n}{
+\pgfmathsetmacro{\x}{\j-0.5}
+\pgfmathsetmacro{\yy}{0.6+0.38*mod(\j,2)}
+\ifnum\j>1
+\draw (\x-1,{1.58-\yy}) -- (\x,\yy);
+\ifodd\j\else
+\draw (\x-0.9,{1.58-\yy-0.10}) -- (\x-0.1,{\yy-0.03});
+\fi\fi
+\draw[gray,dotted] (\x,0.42) -- (\x,-0.23);
+\fill[blue!55!black] (\x,-0.25) circle (2pt);
+}
+\draw[blue!55!black] (0,0.12) -- (0,-0.25) -- (\n,-0.25) -- (\n,0.12);
+\draw[<->] (0,-0.63) -- (\n,-0.63) node[midway,below] {$L=\n a$};
+\end{scope}}
+\end{tikzpicture}
+\end{document}

@@ -10,6 +10,7 @@ h1{font:500 clamp(1.7rem,5vw,2.45rem)/1.1 Georgia,serif;margin:0 0 1rem}
 section{background:white;border:1px solid #c9d5d4;border-radius:.65rem;padding:1rem}
 label{font-weight:650}input{width:100%;accent-color:#175f8d}figure{margin:.5rem 0}svg{display:block;width:100%;height:min(38vh,20rem)}
 p{margin:.5rem 0}a{color:#175f8d}.filled{color:#175f8d}.empty{color:#944612}
+th,td{padding:.25rem .7rem;text-align:left}button{padding:.4rem .8rem;cursor:pointer}h3,h4{margin-bottom:.4rem}#comparison svg{height:auto}
 </style>
 <main>
 <h1>π orbitals of a linear conjugated chain</h1>
@@ -22,16 +23,24 @@ p{margin:.5rem 0}a{color:#175f8d}.filled{color:#175f8d}.empty{color:#944612}
 <strong id="gap" aria-live="polite"></strong>
 </section>
 <p>Each carbon contributes one π electron. Move the slider to compare the highest occupied orbital (HOMO) and the lowest unoccupied orbital (LUMO) as the chain grows.</p>
+<h2>Absorption and π-electron density</h2>
+<button type="button" data-n="4">Butadiene</button> <button type="button" data-n="6">Hexatriene</button>
+<div id="comparison"></div>
+<h2>From carbon sites to a box</h2>
+<img id="scheme" width="260" alt="Carbon skeletons of butadiene and hexatriene above boxes extending half a site spacing beyond each terminal carbon.">
+<p>The free-electron molecular-orbital (FEMO) model confines N independent π electrons to a one-dimensional box. We place each wall half a site spacing beyond the terminal carbon, giving L = Na with a = 0.140 nm. Each occupied orbital holds two electrons. The box levels are Eₖ = h²k²/(8mₑL²).</p><p>We estimate the first dipole-allowed longitudinal π→π* transition from the HOMO–LUMO gap, with λ = hc/ΔE. For Hückel theory we choose |β| = 2.50 eV. Both parameter choices are illustrative. Electron correlation, bond-length alternation and vibronic structure can shift experimental absorption bands.</p><p>In FEMO the ground-state linear density is ρ(x) = (4/L) Σ sin²(kπx/L), summed over k = 1,…,N/2. Its integral is N. The corresponding Hückel site population is twice the sum of the squared occupied-orbital coefficients at that carbon. For these neutral uniform chains each site carries one π electron.</p>
 <p><a id="editor">Open the editable Jupyter notebook</a></p>
 </main>
 <script>
 const slider = document.querySelector('#length');
-const svg = document.querySelector('svg');
+const svg = document.querySelector('figure svg');
 const inNotebookDirectory = location.pathname.includes('/notebooks/');
 document.querySelector('#editor').href = (inNotebookDirectory ? '../' : './') + 'jupyter/notebooks/index.html?path=linear-chain.ipynb';
+const comparisons = COMPARISON_DATA;
 function render() {
   const n = Number(slider.value);
   document.querySelector('#count').value = n;
+  document.querySelector('#comparison').innerHTML = comparisons[n];
   const levels = Array.from({length:n}, (_, i) => -2*Math.cos((i+1)*Math.PI/(n+1)));
   const y = energy => 138 - 59*energy;
   const grid = [-2,-1,0,1,2].map(e => '<text x="8" y="'+(y(e)+4)+'">'+e+'</text><path d="M32 '+y(e)+'h292" stroke="#ddd"/>');
@@ -44,6 +53,11 @@ function render() {
   svg.setAttribute('aria-label',n+' orbital energy levels, '+n/2+' doubly occupied');
   document.querySelector('#gap').textContent = 'HOMO–LUMO gap = '+(levels[n/2]-levels[n/2-1]).toFixed(3)+' |β|';
 }
+document.querySelector('#scheme').src = (inNotebookDirectory ? '../' : './') + 'figures/polyenes.svg';
+document.querySelectorAll('[data-n]').forEach(button => button.onclick = () => {
+  slider.value = button.dataset.n;
+  render();
+});
 slider.addEventListener('input',render);
 render();
 </script>
