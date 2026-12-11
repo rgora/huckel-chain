@@ -14,7 +14,7 @@ th,td{padding:.25rem .7rem;text-align:left}button{padding:.4rem .8rem;cursor:poi
 </style>
 <main>
 <h1>π orbitals of conjugated chains and benzene</h1>
-<p><a href="#benchmark">Experimental band shifts</a> · <a href="#benzene">Benzene ring</a></p>
+<p><a href="#benchmark">Experimental band shifts</a> · <a href="#benzene">Benzene ring</a> · <a href="#benzene-spectrum">Measured spectrum</a></p>
 <section>
 <label for="length">Carbon atoms · <output id="count" for="length">4</output></label>
 <input id="length" type="range" min="2" max="20" step="2" value="4">
@@ -31,6 +31,7 @@ th,td{padding:.25rem .7rem;text-align:left}button{padding:.4rem .8rem;cursor:poi
 <img id="scheme" width="260" alt="Carbon skeletons of butadiene and hexatriene above boxes extending half a site spacing beyond each terminal carbon.">
 <p>The free-electron molecular-orbital (FEMO) model confines N independent π electrons to a one-dimensional box. We place each wall half a site spacing beyond the terminal carbon, giving L = Na with a = 0.140 nm. Each occupied orbital holds two electrons. The box levels are Eₖ = h²k²/(8mₑL²).</p><p>We estimate the first dipole-allowed longitudinal π→π* transition from the HOMO–LUMO gap, with λ = hc/ΔE. For Hückel theory we choose |β| = 2.50 eV. Both parameter choices are illustrative. Electron correlation, bond-length alternation and vibronic structure can shift experimental absorption bands.</p><p>In FEMO the ground-state linear density is ρ(x) = (4/L) Σ sin²(kπx/L), summed over k = 1,…,N/2. Its integral is N. The corresponding Hückel site population is twice the sum of the squared occupied-orbital coefficients at that carbon. For these neutral uniform chains each site carries one π electron.</p>
 BENCHMARK_AND_RING
+BENZENE_SPECTRUM
 <p><a id="editor">Open the editable Jupyter notebook</a></p>
 </main>
 <script>
