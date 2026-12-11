@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hückel model · Linear conjugated chains</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f5;color:#182f37;font:1rem/1.5 system-ui,sans-serif}
+main{max-width:42rem;margin:auto;padding:clamp(1rem,4vw,2.4rem)}
+h1{font:500 clamp(1.7rem,5vw,2.45rem)/1.1 Georgia,serif;margin:0 0 1rem}
+section{background:white;border:1px solid #c9d5d4;border-radius:.65rem;padding:1rem}
+label{font-weight:650}input{width:100%;accent-color:#175f8d}figure{margin:.5rem 0}svg{display:block;width:100%;height:min(38vh,20rem)}
+p{margin:.5rem 0}a{color:#175f8d}.filled{color:#175f8d}.empty{color:#944612}
+</style>
+<main>
+<h1>π orbitals of a linear conjugated chain</h1>
+<section>
+<label for="length">Carbon atoms · <output id="count" for="length">4</output></label>
+<input id="length" type="range" min="2" max="20" step="2" value="4">
+<figure><figcaption>Orbital energy, (E − α)/|β|</figcaption>
+<svg viewBox="0 0 350 280" role="img" aria-label="Orbital energy levels"></svg>
+<span class="filled">Blue · doubly occupied</span> &nbsp; <span class="empty">Brown · empty</span></figure>
+<strong id="gap" aria-live="polite"></strong>
+</section>
+<p>Each carbon contributes one π electron. Move the slider to compare the highest occupied orbital (HOMO) and the lowest unoccupied orbital (LUMO) as the chain grows.</p>
+<p><a id="editor">Open the editable Jupyter notebook</a></p>
+</main>
+<script>
+const slider = document.querySelector('#length');
+const svg = document.querySelector('svg');
+const inNotebookDirectory = location.pathname.includes('/notebooks/');
+document.querySelector('#editor').href = (inNotebookDirectory ? '../' : './') + 'jupyter/notebooks/index.html?path=linear-chain.ipynb';
+function render() {
+  const n = Number(slider.value);
+  document.querySelector('#count').value = n;
+  const levels = Array.from({length:n}, (_, i) => -2*Math.cos((i+1)*Math.PI/(n+1)));
+  const y = energy => 138 - 59*energy;
+  const grid = [-2,-1,0,1,2].map(e => '<text x="8" y="'+(y(e)+4)+'">'+e+'</text><path d="M32 '+y(e)+'h292" stroke="#ddd"/>');
+  const lines = levels.map((e,i) => {
+    const color = i<n/2 ? '#175f8d' : '#944612';
+    const label = i===n/2-1 ? 'HOMO' : i===n/2 ? 'LUMO' : '';
+    return '<path d="M62 '+y(e)+'h148" stroke="'+color+'" stroke-width="2"/><text x="221" y="'+(y(e)+4)+'" fill="'+color+'">'+label+'</text>';
+  });
+  svg.innerHTML = grid.join('') + lines.join('');
+  svg.setAttribute('aria-label',n+' orbital energy levels, '+n/2+' doubly occupied');
+  document.querySelector('#gap').textContent = 'HOMO–LUMO gap = '+(levels[n/2]-levels[n/2-1]).toFixed(3)+' |β|';
+}
+slider.addEventListener('input',render);
+render();
+</script>
+</html>

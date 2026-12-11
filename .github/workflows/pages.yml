@@ -14,7 +14,11 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install jupyterlite-core==0.8.7 jupyterlite-pyodide-kernel==0.8.7 'jupyterlab~=4.6.6' 'notebook~=7.6.5' 'ipywidgets>=8.1.3,<9'
-      - run: jupyter lite build --contents content --output-dir _output
+      - run: jupyter lite build --contents content --output-dir _output/jupyter
+      - run: |
+          mkdir -p _output/notebooks
+          cp explore.html _output/index.html
+          cp explore.html _output/notebooks/index.html
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _output
