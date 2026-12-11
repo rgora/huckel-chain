@@ -10,7 +10,9 @@ namespace = {}
 exec(model, namespace)
 panels = {n: namespace["comparison_view"](n) for n in range(2, 21, 2)}
 page = Path("explore.html").read_text().replace("COMPARISON_DATA", json.dumps(panels))
-page = page.replace("BENCHMARK_AND_RING", namespace["experimental_shift"]() + "POLYENE_SPECTRA" + namespace["benzene_ring"]())
+page = page.replace("BENCHMARK_AND_RING", namespace["experimental_shift"]() + 'POLYENE_SPECTRA <div id="fit-location"></div>' + namespace["benzene_ring"]())
+reference = {n: [wave for _, wave in namespace["compare_models"](n)["transitions"]] for n in (4, 6)}
+page = page.replace("FIT_REFERENCES", json.dumps(reference))
 figures = [
     ("polyene-spectra", "polyene-absorption.svg", "Measured polyene spectra and predicted frontier gaps"),
     ("benzene-spectrum", "benzene-absorption.svg", "Measured benzene spectrum and predicted frontier gaps"),
